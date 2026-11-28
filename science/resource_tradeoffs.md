@@ -97,10 +97,10 @@ under the alternative. A basis measurement either detects label $`0`$, proving t
 Let $`S_{1x}`$ be the known transposition of labels $`1`$ and $`x`$, fixing $`0`$. Apply this transposition first and then query $`W_b`$. On the two-dimensional signal subspace,
 
 ```math
-W_bS_{1x}|_{\operatorname{span}\{|0\rangle,|1\rangle\}}=R_b.
+W_bS_{1x}|_{\mathrm{span}\{|0\rangle,|1\rangle\}}=R_b.
 ```
 
-The order is $`W_bS_{1x}`$. Repeating it $`q=\operatorname{round}(\pi/(2\alpha))`$ times and testing the output gives alternative detection at least $`\cos^2(\alpha/2)`$, with $`F=O(\epsilon^{-1})`$ and $`K=1`$. The label can be stored in $`O(\log d)`$ classical bits and the known transposition implemented with a polynomial number of gates in $`\log d`$.
+The order is $`W_bS_{1x}`$. Repeating it $`q=\mathrm{round}(\pi/(2\alpha))`$ times and testing the output gives alternative detection at least $`\cos^2(\alpha/2)`$, with $`F=O(\epsilon^{-1})`$ and $`K=1`$. The label can be stored in $`O(\log d)`$ classical bits and the known transposition implemented with a polynomial number of gates in $`\log d`$.
 
 This is a consequence for the structured permutation family used in [forward-only state-distinguishing work](../references/RELATED_WORK.md#wcc2026). It explains why that family cannot prove the present mixed-budget lower bound. A general calibrated vector does not supply this readable label. Nevertheless, the inability to clone an arbitrary vector would not by itself prove the lower bound: the Dicke experiment uses the available copies collectively and continues querying the correlated oracle. L1 explicitly controls that full process.
 

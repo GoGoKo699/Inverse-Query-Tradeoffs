@@ -13,7 +13,7 @@ in sufficiently large dimension. Here $`F`$ counts forward calls and $`K`$ count
 Let the query space be
 
 ```math
-\mathcal H=\operatorname{span}\{|0\rangle\}\oplus\mathcal H_Q,
+\mathcal H=\mathrm{span}\{|0\rangle\}\oplus\mathcal H_Q,
 \qquad \dim\mathcal H_Q=n=d-1,
 ```
 
@@ -58,7 +58,7 @@ D(\bar\rho_0,\bar\rho_1)
 &+\frac{4T}{\sqrt{n-T}}
 +\frac{18T(T+1)}{n^{1/8}}.
 \end{aligned}}
-\tag{1}
+\qquad\text{(1)}
 ```
 
 The first two terms quantify the separate query budgets. The third is a projection error proved below. The fourth comes from strong Haar simulation.
@@ -69,14 +69,14 @@ Suppose $`0<\epsilon\le1/2`$ and $`n`$ is a power of two satisfying
 
 ```math
 n\ge 2T+\bigl(432T(T+1)\bigr)^8+(96T)^2.
-\tag{2}
+\qquad\text{(2)}
 ```
 
 If the equal-prior, Haar-averaged binary decision success is at least $`2/3`$, then
 
 ```math
 \boxed{F(K+1)+K^2>10^{-4}\epsilon^{-2}.}
-\tag{3}
+\qquad\text{(3)}
 ```
 
 In particular, the same conclusion holds for a worst-case success guarantee over all promised completions. The large exponent in (2) is sufficient for this proof; it is not asserted to be necessary.
@@ -89,7 +89,7 @@ With empty initial record registers, replacing $`U,U^\dagger`$ by a common stron
 
 ```math
 \eta_n(T)=\frac{9T(T+1)}{n^{1/8}}
-\tag{4}
+\qquad\text{(4)}
 ```
 
 in half trace norm. The simulator output may be subnormalized and is never renormalized. The result applies to $`1\oplus U`$ through its known inactive one-dimensional sector. For $`W_1`$, the known factor $`R_\epsilon`$ is placed after a forward query and before an inverse query.
@@ -103,9 +103,9 @@ We next define the record operations needed for the rest of the proof. These are
 A relation is a multiset of pairs $`(x,y)\in[n]^2`$. Its size counts multiplicity. Its domain and image are ordinary sets:
 
 ```math
-\operatorname{Dom}(L)=\{x:(x,y)\in L\text{ for some }y\},
+\mathrm{Dom}(L)=\{x:(x,y)\in L\text{ for some }y\},
 \qquad
-\operatorname{Im}(L)=\{y:(x,y)\in L\text{ for some }x\}.
+\mathrm{Im}(L)=\{y:(x,y)\in L\text{ for some }x\}.
 ```
 
 The inaccessible database has orthonormal basis vectors $`|L,R\rangle`$, indexed by two relations. Equal multisets give the same basis vector; different multisets give orthogonal vectors. This is the relation-state representation of [MH, Section 2.1]. The combined record length is $`|L|+|R|`$.
@@ -115,15 +115,15 @@ On inputs of combined length at most $`n-1`$, define the left and right append m
 ```math
 \begin{aligned}
 A|x,L,R\rangle
-&=\frac1{\sqrt{n-|\operatorname{Im}(L\cup R)|}}
-\sum_{y\notin\operatorname{Im}(L\cup R)}
+&=\frac1{\sqrt{n-|\mathrm{Im}(L\cup R)|}}
+\sum_{y\notin\mathrm{Im}(L\cup R)}
 |y,L\cup\{(x,y)\},R\rangle,\\
 B|y,L,R\rangle
-&=\frac1{\sqrt{n-|\operatorname{Dom}(L\cup R)|}}
-\sum_{x\notin\operatorname{Dom}(L\cup R)}
+&=\frac1{\sqrt{n-|\mathrm{Dom}(L\cup R)|}}
+\sum_{x\notin\mathrm{Dom}(L\cup R)}
 |x,L,R\cup\{(x,y)\}\rangle.
 \end{aligned}
-\tag{5}
+\qquad\text{(5)}
 ```
 
 They are zero on the orthogonal complement of their domains. The fresh image label in $`A`$ identifies the appended left pair; the fresh domain label in $`B`$ identifies the appended right pair. Their images for distinct input basis vectors are orthogonal, and each image has norm one. Thus $`A`$ and $`B`$ are partial isometries. Their adjoints delete a compatible record, with the corresponding normalization.
@@ -132,7 +132,7 @@ The strong path oracle is
 
 ```math
 M=A(I-BB^\dagger)+(I-AA^\dagger)B^\dagger.
-\tag{6}
+\qquad\text{(6)}
 ```
 
 It is a partial isometry and hence a contraction [MH, Claim 15]. Both $`M`$ and $`M^\dagger`$ change the total record length by at most one. Consequently every state after $`t`$ physical query layers is supported on lengths at most $`t`$. Coherent skips do not increase the length.
@@ -143,9 +143,9 @@ Let $`\Gamma`$ be the database projector onto relations with **no left pair whos
 
 ```math
 N|L,R\rangle
-=\left(\sum_{x=1}^n\operatorname{mult}_R(x,1)\right)|L,R\rangle,
+=\left(\sum_{x=1}^n\mathrm{mult}_R(x,1)\right)|L,R\rangle,
 \qquad P=|1\rangle\langle1|.
-\tag{7}
+\qquad\text{(7)}
 ```
 
 Thus $`N`$ counts right pairs with output $`1`$, including multiplicity. It acts only on the inaccessible database and commutes with every known algorithm operation.
@@ -160,7 +160,7 @@ Compression preserves contractivity. Moreover,
 
 ```math
 C=A_0(I-BB^\dagger)+(I-A_0A_0^\dagger)B^\dagger,
-\tag{8}
+\qquad\text{(8)}
 ```
 
 where the identities are on the range of $`\Gamma`$. To obtain (8), use $`A^\dagger\Gamma=\Gamma A^\dagger\Gamma`$, which implies $`\Gamma AA^\dagger\Gamma=A_0A_0^\dagger`$.
@@ -170,7 +170,7 @@ The append rules give four exact identities:
 ```math
 [A_0,N]=0,\qquad PA_0=0,\qquad
 NB=B(N+P),\qquad [BB^\dagger,N]=0.
-\tag{9}
+\qquad\text{(9)}
 ```
 
 The first holds because a left append leaves the right database unchanged. The second holds because any left append with query output $`1`$ is removed by $`\Gamma`$. For the third, a right append increases $`N`$ exactly when its query input is $`1`$. Taking its adjoint gives $`B^\dagger N=(N+P)B^\dagger`$, which also proves the fourth identity.
@@ -179,7 +179,7 @@ Substitution into (8) yields the main algebraic relation:
 
 ```math
 \boxed{(N+P)C=CN.}
-\tag{10}
+\qquad\text{(10)}
 ```
 
 For the left-append term, $`(N+P)A_0=A_0N`$ and $`N`$ commutes with $`BB^\dagger`$. For the other term, write $`H=A_0A_0^\dagger`$. Then $`[H,N]=0`$ and $`PH=HP=0`$. Since $`NB^\dagger=B^\dagger N-PB^\dagger`$,
@@ -215,7 +215,7 @@ Since $`C^\dagger C\le I`$ and $`CC^\dagger\le I`$, for every possibly subnormal
 &=\langle z|(N+P)CC^\dagger|z\rangle
 \le\langle z|(N+P)|z\rangle.
 \end{aligned}
-\tag{11}
+\qquad\text{(11)}
 ```
 
 The products in these inequalities are ordered correctly because the stated operators commute and are positive. No state is normalized after applying $`C`$.
@@ -235,7 +235,7 @@ Starting with an empty database, sum (11) over the computation. If $`p_{b,t}`$ i
 
 ```math
 \boxed{\sum_t p_{b,t}\le K.}
-\tag{12}
+\qquad\text{(12)}
 ```
 
 Indeed, every inverse contributes at most its prequery weight, all forward contributions decrease the potential, and the final potential is nonnegative.
@@ -250,7 +250,7 @@ Then
 \sum_t w_{b,t}\le F,
 \qquad
 \sum_t w^{\mathrm{inv}}_{b,t}\le K.
-\tag{13}
+\qquad\text{(13)}
 ```
 
 These inequalities also hold in a projected process. Complete each contraction by a failure outcome, retain that outcome, and halt on failure. The prequery weights in the successful component are unchanged, and every resulting trajectory respects the original hard caps.
@@ -283,7 +283,7 @@ For one such replacement,
 ```math
 \|C^\dagger R_\epsilon^\dagger-C^\dagger\|
 \le\|R_\epsilon-I\|=\delta_\epsilon.
-\tag{14}
+\qquad\text{(14)}
 ```
 
 An ordinal inverse-event hybrid makes this a $`K\delta_\epsilon`$ bound even when the query direction is chosen adaptively.
@@ -313,7 +313,7 @@ Every factor is a contraction. A product hybrid over its $`K`$ inverse boundarie
 
 ```math
 \|\Psi_1-\Psi_{\mathrm{hyb}}\|\le K\delta_\epsilon.
-\tag{15}
+\qquad\text{(15)}
 ```
 
 The argument uses classical histories to collect inverse events of the same ordinal number even when they occur at different physical times. It does not make the invalid inference that a bound on the sum of inverse-query probabilities also bounds the sum of their square roots. It applies to the subnormalized projected process without any renormalization.
@@ -326,8 +326,8 @@ First consider a forward call without an additional control. For prequery vector
 
 ```math
 \|a-R_\epsilon b\|^2
-=\|a-b\|^2+2\operatorname{Re}\langle a|(I-R_\epsilon)b\rangle.
-\tag{16}
+=\|a-b\|^2+2\mathrm{Re}\langle a|(I-R_\epsilon)b\rangle.
+\qquad\text{(16)}
 ```
 
 Write $`P_0=|0\rangle\langle0|`$. On the distinguished plane,
@@ -354,7 +354,7 @@ With ancillary registers, these are the same inequalities after Cauchy–Schwarz
 ```math
 \|a-R_\epsilon b\|^2
 \le\|u-v\|^2+2(1-c)+2\epsilon(\|Pa\|+\|Pb\|).
-\tag{17}
+\qquad\text{(17)}
 ```
 
 This elementary rotation comparison is also the type of squared-distance expansion used in [WCC, Section 4.2]. Here the cumulative control of its output-$`1`$ terms comes from the number identity (10).
@@ -372,7 +372,7 @@ Apply (16) only to the active forward controls. Bounding the two output norms by
 \sqrt{w_{0,t}p_{1,t}}+
 \sqrt{p_{0,t}w_{1,t}}
 \right).
-\tag{18}
+\qquad\text{(18)}
 ```
 
 The first term may use the larger physical-call weights even when part of the control is inactive. The other terms retain the active output probabilities needed by (12). The history-sector decomposition is orthogonal in the common purification, so no incoherent averaging of a quantum query control is being assumed.
@@ -392,7 +392,7 @@ Known interleaving operations are common isometries in the purification. Summing
 ```math
 \|\Psi_0-\Psi_{\mathrm{hyb}}\|^2
 \le 2F(1-c)+4\epsilon\sqrt{FK}.
-\tag{19}
+\qquad\text{(19)}
 ```
 
 Combining (15) and (19) gives the first two terms of (1) for the compressed processes.
@@ -405,7 +405,7 @@ D(|u\rangle\langle u|,|v\rangle\langle v|)
 &\le\tfrac12(\|u\|+\|v\|)\|u-v\|\\
 &\le\|u-v\|.
 \end{aligned}
-\tag{20}
+\qquad\text{(20)}
 ```
 
 This follows by writing the difference of rank-one operators as $`|u-v\rangle\langle u|+|v\rangle\langle u-v|`$. Partial trace is contractive for this Hermitian difference.
@@ -424,13 +424,13 @@ We claim
 
 ```math
 \|D_L\|\le\frac1{\sqrt{n-t}}.
-\tag{21}
+\qquad\text{(21)}
 ```
 
 If label $`1`$ already occurs in the right image, the append rule forbids that output and the leaking component is zero. Otherwise the only leaking summand appends $`(x,1)`$ to $`L`$ and has coefficient
 
 ```math
-\frac1{\sqrt{n-|\operatorname{Im}(L\cup R)|}}
+\frac1{\sqrt{n-|\mathrm{Im}(L\cup R)|}}
 \le\frac1{\sqrt{n-t}}.
 ```
 
@@ -445,7 +445,7 @@ Using the commutation of $`B,B^\dagger`$ with $`\Gamma`$ and preservation of its
 (I-\Gamma)M^\dagger\Gamma
 &=-BD_LA^\dagger\Gamma.
 \end{aligned}
-\tag{22}
+\qquad\text{(22)}
 ```
 
 All factors other than $`D_L`$ are contractions. Every intermediate input to $`D_L`$ in (22) has length at most $`t`$. Thus
@@ -454,7 +454,7 @@ All factors other than $`D_L`$ are contractions. Every intermediate input to $`D
 \|(I-\Gamma)M\Gamma\|\le\frac2{\sqrt{n-t}},
 \qquad
 \|(I-\Gamma)M^\dagger\Gamma\|\le\frac1{\sqrt{n-t}}.
-\tag{23}
+\qquad\text{(23)}
 ```
 
 The fixed $`|0\rangle`$ block has zero leakage, and coherent query controls cannot enlarge these operator norms. Known algorithm operations and $`R_\epsilon`$ commute with $`\Gamma`$.
@@ -463,7 +463,7 @@ In a product hybrid between the full path process and its compression, choose th
 
 ```math
 \frac{2T}{\sqrt{n-T}}.
-\tag{24}
+\qquad\text{(24)}
 ```
 
 Equation (20) and partial trace give the same half-trace-norm bound. Comparing both hypotheses pays twice (24), yielding the third term of (1).
@@ -491,7 +491,7 @@ For $`0<\epsilon\le1/2`$, we have $`\delta_\epsilon\le\sqrt2\epsilon`$ and $`2(1
 ```math
 \sqrt{2\epsilon^2S}
 +\sqrt{2\epsilon^2S+4\epsilon\sqrt S}.
-\tag{25}
+\qquad\text{(25)}
 ```
 
 For any $`\eta>0`$, the sufficient dimension condition
@@ -500,7 +500,7 @@ For any $`\eta>0`$, the sufficient dimension condition
 n\ge 2T+
 \left(\frac{36T(T+1)}\eta\right)^8+
 \left(\frac{8T}\eta\right)^2
-\tag{26}
+\qquad\text{(26)}
 ```
 
 puts each finite-dimensional term in (1) at most $`\eta/2`$. Taking $`\eta=1/12`$ gives (2). A power of two at least the threshold, and at least one, is sufficient.

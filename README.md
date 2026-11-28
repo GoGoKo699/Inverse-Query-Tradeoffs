@@ -24,6 +24,14 @@ The construction turns inverse queries into copies of an unknown calibration sta
 
 The last result synthesizes only the calibration inverses with the [QURA inversion circuit](references/RELATED_WORK.md#qura). It improves the dimension-dependent upper bound listed for this particular known-state decision problem by [Wang, Carolan and Childs](references/RELATED_WORK.md#wcc2026). It is not a result for general amplitude estimation, and the optimal finite-dimensional lower bound is not established here.
 
+## Run the calibrated Dicke test
+
+1. **Set the budgets and collect the calibration states.** Choose the forward count from the known separation and an allowed inverse count using the [finite schedule](science/dicke_calibration.md#finite-upper-bound). Prepare the known one state for each inverse call, then test its output for the known zero state. A zero outcome reports hypothesis 1 immediately. Otherwise retain the state in the complementary subspace. Each attempt consumes one inverse call.
+2. **Load the forward probe.** Prepare a uniform superposition of masks with one occupied slot for each retained specimen. Use the [reversible sorting circuit](science/implementations.md#wide-loading-with-reversible-sorting) to route the specimens among zero-state blanks, then clear the routing records and mask coherently. The [streaming circuit](science/implementations.md#streaming-with-a-coherent-reservoir) emits one slot at a time from a coherent reservoir.
+3. **Query and count.** Apply the supplied forward operation once per slot. Test each output for the known zero state and count the complementary outcomes. Report hypothesis 1 if that count differs from the number of retained specimens. Otherwise report hypothesis 0. In the finite schedule's stated regime this has zero false positives and detects hypothesis 1 with probability at least 735/1024 for every unitary completion.
+
+Charge each physical call, including calls made in parallel. The [resource summary](science/implementations.md#resource-summary) gives the known-gate, precision and memory costs and the full cost of any synthesized calibration inverses. A physical implementation must also budget the supplied unitary circuits.
+
 ## Read the science
 
 Start with the [question, oracle contract and exact statements](science/model.md). Then read the [calibration construction](science/dicke_calibration.md) and the [mixed-query lower bound](science/mixed_query_lower_bound.md). The [resource interpretation](science/resource_tradeoffs.md) explains their joint meaning and the weighted-cost consequence.
