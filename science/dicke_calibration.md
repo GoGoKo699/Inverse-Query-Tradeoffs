@@ -54,7 +54,7 @@ These projectors are known. The output is a classical decision bit. Every invoca
 F=\left\lceil
 \frac{3/(2\alpha^2)+2K^2}{2K+1}
 \right\rceil,
-\tag{D1}
+\qquad\text{(D1)}
 ```
 
 there is an algorithm using at most $`K`$ inverse calls and at most $`F`$ forward calls such that
@@ -62,7 +62,7 @@ there is an algorithm using at most $`K`$ inverse calls and at most $`F`$ forwar
 ```math
 \Pr[\widehat b=1\mid b=0]=0,\qquad
 \Pr[\widehat b=1\mid b=1]\ge\frac{735}{1024}>\frac23.
-\tag{D2}
+\qquad\text{(D2)}
 ```
 
 The bounds hold for every compatible completion. The algorithm can stop after a conclusive calibration outcome; the stated counts are hard upper bounds on every measurement history.
@@ -86,7 +86,7 @@ One inverse invocation on $`|1\rangle`$ therefore gives
 ```math
 W_0^\dagger|1\rangle=|x_0\rangle,\qquad
 W_1^\dagger|1\rangle=\epsilon|0\rangle+c|x_1\rangle.
-\tag{D3}
+\qquad\text{(D3)}
 ```
 
 Measure $`\{P_0,Q\}`$. Outcome $`P_0`$ is impossible under $`b=0`$, so it certifies $`b=1`$. Otherwise the normalized retained state is exactly $`|x_b\rangle`$.
@@ -102,7 +102,7 @@ From those copies and $`F-K`$ known blanks, prepare
 =\binom{F}{K}^{-1/2}
 \sum_{\substack{S\subseteq[F]\\|S|=K}}
 |x_b\rangle_S|0\rangle_{\overline S}.
-\tag{D4}
+\qquad\text{(D4)}
 ```
 
 The [explicit loading circuit](implementations.md#wide-loading-with-reversible-sorting) uses known occupation labels, controlled permutations, and the known zero-state test. It requires no further oracle calls and leaves its routing ancillas clean. Fixed-weight state preparation in such a hidden basis is established by Ioannou and Mosca, [Theorem 1 and Section 2.2](https://arxiv.org/pdf/0810.2780v3).
@@ -112,7 +112,7 @@ Apply $`W_b`$ once to each of the $`F`$ data registers. Since $`V_b|x_b\rangle=|
 ```math
 W_b^{\otimes F}|D_{F,K}(x_b)\rangle
 =R_b^{\otimes F}|D_{F,K}(1)\rangle.
-\tag{D5}
+\qquad\text{(D5)}
 ```
 
 Measure the number of output registers in $`Q`$. Output 1 if this weight differs from $`K`$, and output 0 otherwise. Under $`b=0`$, the weight is exactly $`K`$.
@@ -134,7 +134,7 @@ The collective rotation preserves the symmetric logical subspace. Its weight-$`K
 ```math
 |a|^2,\qquad
 a=\langle D|e^{-i\alpha G}|D\rangle.
-\tag{D6}
+\qquad\text{(D6)}
 ```
 
 Weight parity conjugates $`G`$ to $`-G`$ and has $`|D\rangle`$ as an eigenvector. Thus every odd moment vanishes and
@@ -162,7 +162,7 @@ Since $`G=i(S_+-S_-)`$,
 
 ```math
 v:=\langle D|G^2|D\rangle=A+B=F+2K(F-K).
-\tag{D7}
+\qquad\text{(D7)}
 ```
 
 Applying $`G`$ twice produces only weights $`K-2,K,K+2`$. Orthogonality of those sectors gives
@@ -173,7 +173,7 @@ Applying $`G`$ twice produces only weights $`K-2,K,K+2`$. Orthogonality of those
 ={}&v^2+K(K-1)(L+1)(L+2)\\
 &+(K+1)(K+2)L(L-1).
 \end{aligned}
-\tag{D8}
+\qquad\text{(D8)}
 ```
 
 Terms outside the allowed weight range are zero. The two extra terms are at most $`2A^2`$ and $`2B^2`$, respectively, because
@@ -188,7 +188,7 @@ Consequently,
 ```math
 \langle G^4\rangle
 \le v^2+2(A^2+B^2)\le3v^2.
-\tag{D9}
+\qquad\text{(D9)}
 ```
 
 ### A uniform finite-angle estimate
@@ -206,7 +206,7 @@ Functional calculus and (D9), with $`\gamma=\alpha^2v`$, imply
 1-\frac{\gamma}{2}
 \le a
 \le1-\frac{\gamma}{2}+\frac{\gamma^2}{8}.
-\tag{D10}
+\qquad\text{(D10)}
 ```
 
 For $`3/2\le\gamma\le2`$, the lower bound is nonnegative. The polynomial on the right decreases on that interval and equals $`17/32`$ at $`\gamma=3/2`$. Therefore
@@ -214,7 +214,7 @@ For $`3/2\le\gamma\le2`$, the lower bound is nonnegative. The polynomial on the 
 ```math
 0\le a\le\frac{17}{32},\qquad
 1-|a|^2\ge\frac{735}{1024}.
-\tag{D11}
+\qquad\text{(D11)}
 ```
 
 This is a finite-angle bound, so no local-sensitivity or small-angle approximation is required.
@@ -234,7 +234,7 @@ so $`F\ge K`$. Moreover, $`v=(2K+1)F-2K^2`$ gives
 \le\alpha^2v
 <\frac32+\alpha^2(2K+1)
 \le\frac32+\alpha+\alpha^2<2,
-\tag{D12}
+\qquad\text{(D12)}
 ```
 
 using $`\alpha\le\arcsin(1/4)<0.253`$. Thus (D11) applies.
@@ -243,7 +243,7 @@ Including the calibration outcomes, the exact false-negative probability under $
 
 ```math
 c^{2K}|a|^2\le\left(\frac{17}{32}\right)^2.
-\tag{D13}
+\qquad\text{(D13)}
 ```
 
 This proves (D2). In the range (D1), the ceiling and additive $`K`$ term are $`O(1/[\alpha^2(K+1)])`$, while $`\alpha=\Theta(\epsilon)`$. Hence $`F=\Theta(1/[\epsilon^2(K+1)])`$ uniformly in the permitted integer budget.
@@ -257,7 +257,7 @@ The [single-memory-qubit construction](implementations.md#inverse-only-phase-acc
 ```math
 \Pr[\widehat b=1\mid b=0]=0,\qquad
 \Pr[\widehat b=1\mid b=1]=\sin^2(q\alpha).
-\tag{D14}
+\qquad\text{(D14)}
 ```
 
 For $`0<\epsilon\le1/4`$, either of the following is sufficient:
@@ -295,7 +295,7 @@ The largest allowed total spin is $`j=F/2`$. It follows that
 =2\left[\frac F2\left(\frac F2+1\right)
 -\left(\frac F2-K\right)^2\right]
 =F+2K(F-K).
-\tag{D15}
+\qquad\text{(D15)}
 ```
 
 The symmetric Dicke state attains this value. For any purification $`|\Phi\rangle`$ in that sector, with the ancilla implicit, the trace distance between the null and rotated probes satisfies
@@ -309,7 +309,7 @@ e^{-i\alpha G}|\Phi\rangle\langle\Phi|e^{i\alpha G}
 &\le\|(e^{-i\alpha G}-I)|\Phi\rangle\|\\
 &\le|\alpha|\sqrt{F+2K(F-K)}.
 \end{aligned}
-\tag{D16}
+\qquad\text{(D16)}
 ```
 
 The second inequality follows from $`|e^{-it}-1|\le|t|`$. Contractivity under partial trace gives the same bound for mixed probes and retained ancillas.

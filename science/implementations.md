@@ -44,14 +44,14 @@ First prepare the ordinary qubit Dicke state
 
 ```math
 |Z\rangle=\binom{F}{K}^{-1/2}\sum_{|z|=K}|z\rangle.
-\tag{I1}
+\qquad\text{(I1)}
 ```
 
 Initialize a coherent count $`r=K`$. At a step with $`L`$ positions remaining, rotate a fresh occupation bit from zero to
 
 ```math
 \sqrt{1-r/L}\,|0\rangle+\sqrt{r/L}\,|1\rangle,
-\tag{I2}
+\qquad\text{(I2)}
 ```
 
 then decrement $`r`$ if that bit is 1. After $`F`$ steps, $`r=0`$. Each allowed string has probability $`K!(F-K)!/F!=\binom{F}{K}^{-1}`$, so (I1) is obtained with no count garbage.
@@ -96,7 +96,7 @@ G_{\rm wide}
 F\,\mathrm{polylog}(F/\eta)
 +Fm\log^2(F+2)
 \right)
-\tag{I3}
+\qquad\text{(I3)}
 ```
 
 known gates and
@@ -106,7 +106,7 @@ M_{\rm wide}
 =O\!\left(
 Fm+F\log^2(F+2)+\mathrm{polylog}(F/\eta)
 \right)
-\tag{I4}
+\qquad\text{(I4)}
 ```
 
 live qubits. The calibration work is absorbed because the theorem has $`F\ge K`$.
@@ -120,7 +120,7 @@ The full output register need not be stored. Instead retain $`K`$ reservoir regi
 ```math
 |R_r(x)\rangle
 =|x\rangle^{\otimes r}|0\rangle^{\otimes(K-r)}.
-\tag{I5}
+\qquad\text{(I5)}
 ```
 
 The joint state can be a coherent superposition of different components $`|r\rangle|R_r(x)\rangle`$, entangled with previously emitted systems or their measurement records.
@@ -145,7 +145,7 @@ Before the interrogation, this isometry acts as
 &+\sqrt{\frac rL}\,
 |r-1\rangle|R_{r-1}(x)\rangle|x\rangle.
 \end{aligned}
-\tag{I6}
+\qquad\text{(I6)}
 ```
 
 The second term is absent for $`r=0`$. Iterating (I6) from $`r=K`$ produces the Dicke recursion
@@ -154,7 +154,7 @@ The second term is absent for $`r=0`$. Iterating (I6) from $`r=K`$ produces the 
 |D_{L,r}(x)\rangle
 =\sqrt{\frac{L-r}{L}}\,|0\rangle|D_{L-1,r}(x)\rangle
 +\sqrt{\frac rL}\,|x\rangle|D_{L-1,r-1}(x)\rangle.
-\tag{I7}
+\qquad\text{(I7)}
 ```
 
 After the final step, the count and reservoir are zero.
@@ -177,7 +177,7 @@ G_{\rm stream}
 FK(\log(K+1)+m)
 +Fm+F\,\mathrm{polylog}(F/\eta)
 \right),
-\tag{I8}
+\qquad\text{(I8)}
 ```
 
 and
@@ -185,7 +185,7 @@ and
 ```math
 M_{\rm stream}
 =O\!\left((K+1)m+\mathrm{polylog}(F/\eta)\right).
-\tag{I9}
+\qquad\text{(I9)}
 ```
 
 For $`K\ge1`$, the $`Fm`$ term is absorbed in $`FKm`$. At $`K=\Theta(1/\epsilon)`$, the explicit routing work can scale as $`FK=\Theta(\epsilon^{-2})`$, even though the total oracle count is $`\Theta(1/\epsilon)`$. The wide and streaming circuits thus provide different gate/memory tradeoffs.
@@ -220,7 +220,7 @@ For $`|x_b\rangle=V_b^\dagger|1\rangle`$, direct calculation gives
 W_b^\dagger|\pm_y\rangle
 =\frac{e^{\pm i\theta_b}}{\sqrt2}
 \left(|0\rangle\pm i|x_b\rangle\right).
-\tag{I10}
+\qquad\text{(I10)}
 ```
 
 Coherently prepare a probe in $`|+_y\rangle`$ if the memory is 0 and $`|-_y\rangle`$ if the memory is 1. Apply $`W_b^\dagger`$ to the probe and measure $`\{P_0,Q\}`$. The memory Kraus operators are
@@ -229,7 +229,7 @@ Coherently prepare a probe in $`|+_y\rangle`$ if the memory is 0 and $`|-_y\rang
 K_0=\frac1{\sqrt2}D_{\theta_b},\qquad
 K_Q=\frac{i}{\sqrt2}ZD_{\theta_b},\qquad
 D_\theta=\mathrm{diag}(e^{i\theta},e^{-i\theta}).
-\tag{I11}
+\qquad\text{(I11)}
 ```
 
 After outcome $`Q`$, apply known $`Z`$ to the memory. Both outcomes then implement the same unitary $`D_{\theta_b}`$ up to overall phase. Each outcome has probability $`1/2`$, and the conditioned probe is either $`0`$ or $`x_b`$, independent of the memory state. It can be discarded. The procedure remains valid when the memory is entangled with a reference.
@@ -238,7 +238,7 @@ Starting from memory state $`|+\rangle`$, after $`q`$ invocations an $`X`$-basis
 
 ```math
 \sin^2(q\theta_b).
-\tag{I12}
+\qquad\text{(I12)}
 ```
 
 The rounded choices of $`q`$ and their finite success guarantees are stated in the [endpoint theorem](dicke_calibration.md#the-inverse-only-endpoint).
@@ -272,7 +272,7 @@ M_{\rm wide+inv}
 =O\!\left(
 (F+d)m+F\log^2(F+2)+\mathrm{polylog}(F/\eta)
 \right),
-\tag{I13}
+\qquad\text{(I13)}
 ```
 
 or, with a streaming reservoir,
@@ -282,7 +282,7 @@ M_{\rm stream+inv}
 =O\!\left(
 (K+d+1)m+\mathrm{polylog}(F/\eta)
 \right).
-\tag{I14}
+\qquad\text{(I14)}
 ```
 
 The comparator-history term in (I13) is part of the wide implementation and remains present after inverse synthesis is added.
@@ -299,7 +299,7 @@ bounds the total additional decision error by $`\eta`$. The known-gate accountin
 G_{\rm total}
 =G_{\rm loading}(F,K,d,\eta_{\rm load})
 +K\,G_{\rm QURA}(d,\delta).
-\tag{I15}
+\qquad\text{(I15)}
 ```
 
 The zero-false-positive property holds for the exact oracle/inverter construction; approximate inverse synthesis is covered by the total error budget. No inference of a total elementary-gate bound from QURA's query count or parallel depth is used.

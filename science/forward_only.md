@@ -106,7 +106,7 @@ Q=F\le\frac{3}{2\epsilon^2}+1
 \le\frac{25}{8}\min\{\epsilon^{-2},d/\epsilon\}.
 ```
 
-The last inequality also covers the crossover $`1/2<d\epsilon<1`$. No assumption that the real-valued optimum is an integer is needed.
+The last inequality also covers the crossover $`1/2\lt d\epsilon\lt 1`$. No assumption that the real-valued optimum is an integer is needed.
 
 ### Larger state separation
 
