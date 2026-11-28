@@ -1,0 +1,16 @@
+{
+  "README.md": [
+    "Run the calibrated Dicke test"
+  ],
+  "science/dicke_calibration.md": [
+    "Calibration",
+    "Loading and forward interrogation"
+  ],
+  "science/implementations.md": [
+    "Wide loading with reversible sorting",
+    "One emission step"
+  ],
+  "learning/CHILDS_BRIDGE.md": [
+    "5. Complete example: one inverse and thirteen forward calls"
+  ]
+}
