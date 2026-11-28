@@ -132,13 +132,13 @@ because $`d\epsilon>1/2`$. This proves the uniform constant in the theorem over 
 Let $`\eta`$ be the probe-loading trace-error tolerance. QURA reports $`O(d\log d)`$ ancillary qubits. Its returned ancillas can be reset and reused between calibrations. Combined with the [wide probe implementation](implementations.md), the live quantum memory is
 
 ```math
-O\!\left((F+d)\log d+F\log^2(F+2)+\operatorname{polylog}(F/\eta)\right).
+O\!\left((F+d)\log d+F\log^2(F+2)+\mathrm{polylog}(F/\eta)\right).
 ```
 
 The reversible comparator history contributes the $`F\log^2(F+2)`$ term. With the streaming reservoir instead, quantum memory is
 
 ```math
-O\!\left((K+d+1)\log d+\operatorname{polylog}(F/\eta)\right),
+O\!\left((K+d+1)\log d+\mathrm{polylog}(F/\eta)\right),
 ```
 
 with the larger, explicitly charged streaming gate work described in the implementation page.

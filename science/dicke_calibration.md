@@ -121,7 +121,7 @@ The same procedure is insensitive to an unknown overall phase of the state-prepa
 
 ## Finite-angle success proof
 
-Let $`Y`$ denote Pauli $`Y`$ on $`\operatorname{span}\{|0\rangle,|1\rangle\}`$, extended by zero on its orthogonal complement. Define
+Let $`Y`$ denote Pauli $`Y`$ on $`\mathrm{span}\{|0\rangle,|1\rangle\}`$, extended by zero on its orthogonal complement. Define
 
 ```math
 G=\sum_{j=1}^{F}Y_j,\qquad
@@ -271,7 +271,7 @@ q=\left\lceil\frac1\alpha\right\rceil
 or
 
 ```math
-q=\operatorname{round}\!\left(\frac{\pi}{2\alpha}\right)
+q=\mathrm{round}\!\left(\frac{\pi}{2\alpha}\right)
 \quad\Longrightarrow\quad
 \Pr[\widehat b=1\mid b=1]\ge\cos^2(\alpha/2)>0.984.
 ```

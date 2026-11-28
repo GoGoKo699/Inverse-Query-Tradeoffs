@@ -136,7 +136,7 @@ The useful information is embodied in quantum registers. It does not have to bec
 If the completion is a permutation $`P_\pi`$ fixing zero, a basis measurement reveals the label $`x=\pi^{-1}(1)`$, unless zero already certifies the alternative. Let $`S_{1x}`$ be the known swap of labels 1 and $`x`$. Then
 
 ```math
-W_bS_{1x}\big|_{\operatorname{span}\{|0\rangle,|1\rangle\}}=R_b.
+W_bS_{1x}\big|_{\mathrm{span}\{|0\rangle,|1\rangle\}}=R_b.
 ```
 
 This identity turns the measured label into a reusable correction before every forward call. Starting at zero and repeating this corrected call about $`\pi/(2\alpha)`$ times yields a large alternative signal after just one inverse calibration.
@@ -317,8 +317,8 @@ For loading error at most $`\eta`$, two explicit realizations have the following
 
 | Realization | Known elementary gates | Live qubits |
 |---|---|---|
-| Wide reversible sorting | $`O(F\,\operatorname{polylog}(F/\eta)+Fm\log^2(F+2))`$ | $`O(Fm+F\log^2(F+2)+\operatorname{polylog}(F/\eta))`$ |
-| Streaming reservoir | $`O(FK(\log(K+1)+m)+Fm+F\,\operatorname{polylog}(F/\eta))`$ | $`O((K+1)m+\operatorname{polylog}(F/\eta))`$ |
+| Wide reversible sorting | $`O(F\,\mathrm{polylog}(F/\eta)+Fm\log^2(F+2))`$ | $`O(Fm+F\log^2(F+2)+\mathrm{polylog}(F/\eta))`$ |
+| Streaming reservoir | $`O(FK(\log(K+1)+m)+Fm+F\,\mathrm{polylog}(F/\eta))`$ | $`O((K+1)m+\mathrm{polylog}(F/\eta))`$ |
 
 Both use the same at-most-$`F,K`$ physical query counts. The wide circuit retains the full data array and its reversible comparator history during loading. The $`F\log^2(F+2)`$ history contribution is part of its memory requirement, even though that history is eventually erased.
 
@@ -375,7 +375,7 @@ K_0=\frac1{\sqrt2}D_{\theta_b},
 \qquad
 K_Q=\frac{i}{\sqrt2}Z D_{\theta_b},
 \qquad
-D_\theta=\operatorname{diag}(e^{i\theta},e^{-i\theta}).
+D_\theta=\mathrm{diag}(e^{i\theta},e^{-i\theta}).
 ```
 
 The symbols $`K_0,K_Q`$ here denote the measurement's linear branch operators, not query budgets. A known $`Z`$ correction after the nonzero outcome makes either branch implement $`D_{\theta_b}`$ up to an overall phase. Each outcome has probability one half, and the probe factors from the memory afterward. It can be discarded.

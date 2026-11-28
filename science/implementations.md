@@ -14,12 +14,12 @@ on a data register and a flag. The zero tests during loading are not measurement
 
 ## Resource summary
 
-Let $`\eta>0`$ be the allowed error in loading, measured in trace distance. Known reversible arithmetic and rotation synthesis contribute a factor polynomial in $`\log(F/\eta)`$; $`\operatorname{polylog}`$ below denotes such a factor. The resource counts are sufficient upper bounds.
+Let $`\eta>0`$ be the allowed error in loading, measured in trace distance. Known reversible arithmetic and rotation synthesis contribute a factor polynomial in $`\log(F/\eta)`$; $`\mathrm{polylog}`$ below denotes such a factor. The resource counts are sufficient upper bounds.
 
 | Realization | Actual oracle calls | Known-gate work | Live quantum workspace |
 |---|---|---|---|
-| Wide loading and sorting | At most $`K`$ inverse and $`F`$ forward | $`O(F\,\operatorname{polylog}(F/\eta)+Fm\log^2(F+2))`$ | $`O(Fm+F\log^2(F+2)+\operatorname{polylog}(F/\eta))`$ |
-| Streaming reservoir | At most $`K`$ inverse and $`F`$ forward | $`O(FK(\log(K+1)+m)+Fm+F\,\operatorname{polylog}(F/\eta))`$ | $`O((K+1)m+\operatorname{polylog}(F/\eta))`$ |
+| Wide loading and sorting | At most $`K`$ inverse and $`F`$ forward | $`O(F\,\mathrm{polylog}(F/\eta)+Fm\log^2(F+2))`$ | $`O(Fm+F\log^2(F+2)+\mathrm{polylog}(F/\eta))`$ |
+| Streaming reservoir | At most $`K`$ inverse and $`F`$ forward | $`O(FK(\log(K+1)+m)+Fm+F\,\mathrm{polylog}(F/\eta))`$ | $`O((K+1)m+\mathrm{polylog}(F/\eta))`$ |
 | Inverse-only phase accumulation | $`q`$ inverse and no forward | $`O(qm)`$ | $`O(m)`$ |
 
 The first two realizations also use an $`O(\log F)`$-bit classical weight counter. The last uses an $`O(\log q)`$-bit classical loop counter. Each reports one final decision bit. The streaming expression includes the $`Fm`$ cost of zero tests and resets explicitly, including at $`K=0`$; for $`K\ge1`$ this is absorbed by the displayed $`FKm`$ term.
@@ -59,7 +59,7 @@ then decrement $`r`$ if that bit is 1. After $`F`$ steps, $`r=0`$. Each allowed 
 For a finite gate set, compute the rotation angle from the quantum count $`r`$ and classical $`L`$, apply the controlled rotation, and uncompute the angle workspace before decrementing $`r`$. The arithmetic must act coherently on $`r`$. With per-step operator error $`O(\eta/F)`$, reversible arithmetic and synthesis use
 
 ```math
-F\,\operatorname{polylog}(F/\eta)
+F\,\mathrm{polylog}(F/\eta)
 ```
 
 known gates. The boundary cases $`r=0`$ and $`r=L`$ are exact deterministic operations. Consequently approximate interior angles still produce a state supported on weight $`K`$.
@@ -93,7 +93,7 @@ Including calibration tests and final weight counting, the wide realization ther
 ```math
 G_{\rm wide}
 =O\!\left(
-F\,\operatorname{polylog}(F/\eta)
+F\,\mathrm{polylog}(F/\eta)
 +Fm\log^2(F+2)
 \right)
 \tag{I3}
@@ -104,7 +104,7 @@ known gates and
 ```math
 M_{\rm wide}
 =O\!\left(
-Fm+F\log^2(F+2)+\operatorname{polylog}(F/\eta)
+Fm+F\log^2(F+2)+\mathrm{polylog}(F/\eta)
 \right)
 \tag{I4}
 ```
@@ -175,7 +175,7 @@ This costs $`O(K(\log(K+1)+m))`$ known gates per emission, with reusable tempora
 G_{\rm stream}
 =O\!\left(
 FK(\log(K+1)+m)
-+Fm+F\,\operatorname{polylog}(F/\eta)
++Fm+F\,\mathrm{polylog}(F/\eta)
 \right),
 \tag{I8}
 ```
@@ -184,7 +184,7 @@ and
 
 ```math
 M_{\rm stream}
-=O\!\left((K+1)m+\operatorname{polylog}(F/\eta)\right).
+=O\!\left((K+1)m+\mathrm{polylog}(F/\eta)\right).
 \tag{I9}
 ```
 
@@ -228,7 +228,7 @@ Coherently prepare a probe in $`|+_y\rangle`$ if the memory is 0 and $`|-_y\rang
 ```math
 K_0=\frac1{\sqrt2}D_{\theta_b},\qquad
 K_Q=\frac{i}{\sqrt2}ZD_{\theta_b},\qquad
-D_\theta=\operatorname{diag}(e^{i\theta},e^{-i\theta}).
+D_\theta=\mathrm{diag}(e^{i\theta},e^{-i\theta}).
 \tag{I11}
 ```
 
@@ -270,7 +270,7 @@ The inversion ancillas can be reset and reused between calibrations. Including t
 ```math
 M_{\rm wide+inv}
 =O\!\left(
-(F+d)m+F\log^2(F+2)+\operatorname{polylog}(F/\eta)
+(F+d)m+F\log^2(F+2)+\mathrm{polylog}(F/\eta)
 \right),
 \tag{I13}
 ```
@@ -280,7 +280,7 @@ or, with a streaming reservoir,
 ```math
 M_{\rm stream+inv}
 =O\!\left(
-(K+d+1)m+\operatorname{polylog}(F/\eta)
+(K+d+1)m+\mathrm{polylog}(F/\eta)
 \right).
 \tag{I14}
 ```

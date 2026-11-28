@@ -58,10 +58,10 @@ A relation is a finite multiset of pairs from [n]×[n]. Write |L| for its size w
 
 ```math
 \mathcal H_L=\bigoplus_{\ell=0}^{n}
- \operatorname{Sym}^{\ell}(\mathbb C^n\otimes\mathbb C^n),
+ \mathrm{Sym}^{\ell}(\mathbb C^n\otimes\mathbb C^n),
 \qquad
 \mathcal H_R=\bigoplus_{r=0}^{n}
- \operatorname{Sym}^{r}(\mathbb C^n\otimes\mathbb C^n).
+ \mathrm{Sym}^{r}(\mathbb C^n\otimes\mathbb C^n).
 ```
 
 The normalized symmetric vectors |L⟩, indexed by multisets L, form an orthonormal basis in each length sector. Define Π≤t to project onto |L|+|R|≤t. Only those sectors occur after t query layers. All maps below are zero on unspecified input sectors.
@@ -71,12 +71,12 @@ For |L|+|R|≤n−1 define left and right creation maps Aₗ and Aᵣ by
 ```math
 \begin{aligned}
 A_\ell|x,L,R\rangle
- &=\frac{1}{\sqrt{n-|\operatorname{Im}(L\uplus R)|}}
-   \sum_{y\notin\operatorname{Im}(L\uplus R)}
+ &=\frac{1}{\sqrt{n-|\mathrm{Im}(L\uplus R)|}}
+   \sum_{y\notin\mathrm{Im}(L\uplus R)}
    |y,L\uplus\{(x,y)\},R\rangle,\\
 A_r|y,L,R\rangle
- &=\frac{1}{\sqrt{n-|\operatorname{Dom}(L\uplus R)|}}
-   \sum_{x\notin\operatorname{Dom}(L\uplus R)}
+ &=\frac{1}{\sqrt{n-|\mathrm{Dom}(L\uplus R)|}}
+   \sum_{x\notin\mathrm{Dom}(L\uplus R)}
    |x,L,R\uplus\{(x,y)\}\rangle.
 \end{aligned}
 \tag{HS.4}
@@ -242,7 +242,7 @@ Here a₀ is normalized and independent of U,C,D. The vector v_j is independent 
 Set
 
 ```math
-h_t=\operatorname{Re}\langle w_t,\mathsf Q(v_t\otimes1)\rangle.
+h_t=\mathrm{Re}\langle w_t,\mathsf Q(v_t\otimes1)\rangle.
 \tag{HS.19}
 ```
 
@@ -251,7 +251,7 @@ $`v'=G_{t+1}v_t`$, $`w'=G_{t+1}w_t`$, and omit the layer index on the switch. Us
 
 ```math
 h_{t+1}\ge
-\operatorname{Re}\langle w',
+\mathrm{Re}\langle w',
  (\mathsf S^{C,D}(J))^\dagger
  \mathsf S^{C,D}(M)\mathsf Q(v'\otimes1)\rangle-e_t.
 \tag{HS.20}
@@ -392,7 +392,7 @@ It is insufficient to treat $`\mathsf C`$ as an isometry on its entire source sp
 ```
 
 Equality for this partial isometry implies
-$`\mathsf O_{\rm pf}\mathsf C^\dagger z\in\operatorname{Ran}(\Pi_{\rm pf})`$.
+$`\mathsf O_{\rm pf}\mathsf C^\dagger z\in\mathrm{Ran}(\Pi_{\rm pf})`$.
 Thus
 
 ```math

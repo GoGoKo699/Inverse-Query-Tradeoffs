@@ -13,7 +13,7 @@ in sufficiently large dimension. Here $`F`$ counts forward calls and $`K`$ count
 Let the query space be
 
 ```math
-\mathcal H=\operatorname{span}\{|0\rangle\}\oplus\mathcal H_Q,
+\mathcal H=\mathrm{span}\{|0\rangle\}\oplus\mathcal H_Q,
 \qquad \dim\mathcal H_Q=n=d-1,
 ```
 
@@ -103,9 +103,9 @@ We next define the record operations needed for the rest of the proof. These are
 A relation is a multiset of pairs $`(x,y)\in[n]^2`$. Its size counts multiplicity. Its domain and image are ordinary sets:
 
 ```math
-\operatorname{Dom}(L)=\{x:(x,y)\in L\text{ for some }y\},
+\mathrm{Dom}(L)=\{x:(x,y)\in L\text{ for some }y\},
 \qquad
-\operatorname{Im}(L)=\{y:(x,y)\in L\text{ for some }x\}.
+\mathrm{Im}(L)=\{y:(x,y)\in L\text{ for some }x\}.
 ```
 
 The inaccessible database has orthonormal basis vectors $`|L,R\rangle`$, indexed by two relations. Equal multisets give the same basis vector; different multisets give orthogonal vectors. This is the relation-state representation of [MH, Section 2.1]. The combined record length is $`|L|+|R|`$.
@@ -115,12 +115,12 @@ On inputs of combined length at most $`n-1`$, define the left and right append m
 ```math
 \begin{aligned}
 A|x,L,R\rangle
-&=\frac1{\sqrt{n-|\operatorname{Im}(L\cup R)|}}
-\sum_{y\notin\operatorname{Im}(L\cup R)}
+&=\frac1{\sqrt{n-|\mathrm{Im}(L\cup R)|}}
+\sum_{y\notin\mathrm{Im}(L\cup R)}
 |y,L\cup\{(x,y)\},R\rangle,\\
 B|y,L,R\rangle
-&=\frac1{\sqrt{n-|\operatorname{Dom}(L\cup R)|}}
-\sum_{x\notin\operatorname{Dom}(L\cup R)}
+&=\frac1{\sqrt{n-|\mathrm{Dom}(L\cup R)|}}
+\sum_{x\notin\mathrm{Dom}(L\cup R)}
 |x,L,R\cup\{(x,y)\}\rangle.
 \end{aligned}
 \tag{5}
@@ -143,7 +143,7 @@ Let $`\Gamma`$ be the database projector onto relations with **no left pair whos
 
 ```math
 N|L,R\rangle
-=\left(\sum_{x=1}^n\operatorname{mult}_R(x,1)\right)|L,R\rangle,
+=\left(\sum_{x=1}^n\mathrm{mult}_R(x,1)\right)|L,R\rangle,
 \qquad P=|1\rangle\langle1|.
 \tag{7}
 ```
@@ -326,7 +326,7 @@ First consider a forward call without an additional control. For prequery vector
 
 ```math
 \|a-R_\epsilon b\|^2
-=\|a-b\|^2+2\operatorname{Re}\langle a|(I-R_\epsilon)b\rangle.
+=\|a-b\|^2+2\mathrm{Re}\langle a|(I-R_\epsilon)b\rangle.
 \tag{16}
 ```
 
@@ -430,7 +430,7 @@ We claim
 If label $`1`$ already occurs in the right image, the append rule forbids that output and the leaking component is zero. Otherwise the only leaking summand appends $`(x,1)`$ to $`L`$ and has coefficient
 
 ```math
-\frac1{\sqrt{n-|\operatorname{Im}(L\cup R)|}}
+\frac1{\sqrt{n-|\mathrm{Im}(L\cup R)|}}
 \le\frac1{\sqrt{n-t}}.
 ```
 
