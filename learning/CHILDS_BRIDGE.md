@@ -315,10 +315,12 @@ The loading circuit manipulates physical registers. A controlled swap of two $`m
 
 For loading error at most $`\eta`$, two explicit realizations have the following costs. The logarithmic factors include coherent arithmetic and known-gate synthesis.
 
-| Realization | Known elementary gates | Live qubits |
+| Realization | Resource | Cost |
 |---|---|---|
-| Wide reversible sorting | $`O(F\,\mathrm{polylog}(F/\eta)+Fm\log^2(F+2))`$ | $`O(Fm+F\log^2(F+2)+\mathrm{polylog}(F/\eta))`$ |
-| Streaming reservoir | $`O(FK(\log(K+1)+m)+Fm+F\,\mathrm{polylog}(F/\eta))`$ | $`O((K+1)m+\mathrm{polylog}(F/\eta))`$ |
+| Wide reversible sorting | Known elementary gates | $`O(F\,\mathrm{polylog}(F/\eta)+Fm\log^2(F+2))`$ |
+| Wide reversible sorting | Live qubits | $`O(Fm+F\log^2(F+2)+\mathrm{polylog}(F/\eta))`$ |
+| Streaming reservoir | Known elementary gates | $`O(FK(\log(K+1)+m)+Fm+F\,\mathrm{polylog}(F/\eta))`$ |
+| Streaming reservoir | Live qubits | $`O((K+1)m+\mathrm{polylog}(F/\eta))`$ |
 
 Both use the same at-most-$`F,K`$ physical query counts. The wide circuit retains the full data array and its reversible comparator history during loading. The $`F\log^2(F+2)`$ history contribution is part of its memory requirement, even though that history is eventually erased.
 
